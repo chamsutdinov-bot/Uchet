@@ -9,7 +9,7 @@ header button,#bAdd,.bar2 select,#bArch{color:#fff!important;border:1px solid rg
 #bArch.on{color:#ffb3b3!important;background:linear-gradient(180deg,rgba(255,120,120,.30),rgba(205,25,35,.16))!important}
 .bar2 select option{color:#000}
 </style>
-<script>var BUILD="20261206143256";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
+<script>var BUILD="20261208131500";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -276,7 +276,7 @@ html,body{transition:none}
 </header>
 <div class="bar">
   <button class="g" id="bAdd">+ Заказ</button>
-  <input id="q" placeholder="Поиск: имя, телефон, номер, адрес">
+  <input id="q" name="uchet-search" placeholder="Поиск: имя, телефон, номер, адрес" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other">
 </div>
 <div class="bar2" id="bar2">
   <select id="selT"><option value="all">Все</option><option value="r">Розница</option><option value="w">Опт</option></select>
@@ -381,7 +381,7 @@ html,body{transition:none}
 
 <div class="modal" id="mPw" style="z-index:40"><div class="sheet gl" style="max-width:360px">
   <h2>Введите пароль</h2>
-  <input id="pwIn" type="password" readonly inputmode="none" placeholder="Пароль" autocomplete="off" autocapitalize="off" autocorrect="off" style="text-align:center;letter-spacing:.3em;font-size:20px">
+  <input id="pwIn" name="uchet-pin" type="password" readonly inputmode="none" placeholder="Пароль" autocomplete="new-password" data-lpignore="true" data-1p-ignore data-form-type="other" autocapitalize="off" autocorrect="off" style="text-align:center;letter-spacing:.3em;font-size:20px">
   <div class="pk" id="pwPad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><span></span><button type="button" data-k="0">0</button><button type="button" data-k="b" aria-label="Стереть">⌫</button></div>
   <div class="note" id="pwErr" style="color:#c0392b"></div>
   <div class="acts"><button class="p" id="pwGo">Подтвердить</button><button id="pwNo">Отмена</button></div>
@@ -389,7 +389,7 @@ html,body{transition:none}
 <div class="modal" id="mLogin"><div class="sheet">
   <h2>Вход</h2>
   <label>Пароль</label>
-  <input id="lgKey" type="password" placeholder="Введите пароль" autocomplete="off" autocapitalize="off" autocorrect="off">
+  <input id="lgKey" name="uchet-key" type="password" placeholder="Введите пароль" autocomplete="new-password" data-lpignore="true" data-1p-ignore data-form-type="other" autocapitalize="off" autocorrect="off">
   <div class="note" id="lgErr" style="color:#c0392b"></div>
   <div class="acts"><button class="p" id="lgGo">Войти</button></div>
   <div class="note">Пароль вводится один раз на этом устройстве. Его выдаёт владелец.</div>
@@ -673,6 +673,13 @@ function askPw(H){return new Promise(res=>{const m=$("mPw"),i=$("pwIn"),e=$("pwE
   const done=v=>{m.classList.remove("on");$("pwGo").onclick=$("pwNo").onclick=i.onkeydown=null;res(v)};
   const go=async()=>{let ok=false;try{{const hv=await sha(i.value.trim());ok=(Array.isArray(H)?H:[H||PWH]).includes(hv)}}catch(x){}if(ok)done(true);else{e.textContent="Неверный пароль";i.value=""}};
   $("pwGo").onclick=go;$("pwNo").onclick=()=>done(false);i.onkeydown=ev=>{if(ev.key==="Enter")go()}})}
+/* компьютер (Windows и др.): пароль можно набрать с клавиатуры; браузер не подставляет логин/адреса в поля */
+document.addEventListener("keydown",ev=>{const m=$("mPw");if(!m||!m.classList.contains("on")||ev.ctrlKey||ev.metaKey||ev.altKey)return;const i=$("pwIn");
+  if(ev.key==="Enter"){if(ev.target!==i){ev.preventDefault();$("pwGo").click()}}
+  else if(ev.key==="Escape"){ev.preventDefault();$("pwNo").click()}
+  else if(ev.key==="Backspace"){ev.preventDefault();i.value=i.value.slice(0,-1);$("pwErr").textContent=""}
+  else if(/^[0-9]$/.test(ev.key)){ev.preventDefault();i.value+=ev.key;$("pwErr").textContent=""}});
+document.addEventListener("focusin",ev=>{const t=ev.target;if(t&&t.tagName==="INPUT"&&!t.hasAttribute("autocomplete")&&!/^(checkbox|radio|file|hidden|button|submit)$/.test(t.type))t.setAttribute("autocomplete","off")});
 /* итог месяца: листы (акрил) и слэбы (остальное) отдельно */const slTxt=g=>{const l=g.filter(o=>o.mt==="Акрил").reduce((a,o)=>a+(+o.sl||0),0),q=g.filter(o=>o.mt!=="Акрил").reduce((a,o)=>a+(+o.sl||0),0);return (l?fmt(l)+" лист · ":"")+(q||!l?fmt(q)+" слэб · ":"")};
 function cardHtml(o){
   const rest=(o.s&&o.avs)?Math.max(0,o.s-o.avs):0,val={av:o.avs?fmt(o.avs):"",os:(o.s&&o.avs)?fmt(rest):""};
