@@ -25,7 +25,7 @@ try{(function(){var h=document.documentElement;function f(){var w=innerWidth,H=i
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Interstone">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b1a15">
+<meta name="theme-color" content="#141312">
 
 <style>
 :root{--logo-f:invert(1);--bg:#f4f1ec;--surface:#fff;--text:#1f1f1f;--muted:#6b6b6b;--line:#ddd6cc;--accent:#8a5a2b;--accent-t:#fff;--danger:#b3261e;--font:system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box}
@@ -258,22 +258,15 @@ html,body{transition:none}
 .lvrep>summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;padding:6px 0}.lvrep>summary::-webkit-details-marker{display:none}
 @media (max-width:699px){.lvst{text-align:left;max-width:none}.lvs small{font-size:9.5px}.lvs b{font-size:10.5px}}
 </style>
-<style id="dizain">
-/* Вариант дизайна Interstone: Изумруд и золото */
-:root,:root:not([data-theme="light"]),:root[data-theme="light"]{--logo-f:none!important;--bg:#0b1a15!important;--surface:#11261e!important;--text:#eef3ef!important;--muted:#9db3a8!important;--line:#1f3d31!important;--accent:#c9a85c!important;--accent-t:#14110a!important;--font:Optima,Candara,"Segoe UI",sans-serif!important;--bgimg:none!important;--ov:0!important;--stripc:#0b1a15!important;color-scheme:dark}
-html{background:#0b1a15!important}
-body::before{background:radial-gradient(100% 60% at 80% 0%,#1d4a3a 0%,#0b1a15 60%)!important}
-body::after{opacity:0!important}
-header button,.bar2 select,#q{color:#eef3ef!important;background:color-mix(in srgb,#11261e 88%,#eef3ef)!important;border:1px solid #1f3d31!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 14px 30px -18px rgba(0,0,0,.9)!important;text-shadow:none!important;border-radius:16px!important}
-#bAdd{color:#14110a!important;background:#c9a85c!important;border:1px solid #c9a85c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 14px 30px -18px rgba(0,0,0,.9)!important;text-shadow:none!important;border-radius:16px!important}
-#bArch{border-radius:16px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.card,.stat,.ctile,.tabbtn,.tabs,.swc{background:#11261e!important;border-color:#1f3d31!important;border-radius:16px!important;box-shadow:0 14px 30px -18px rgba(0,0,0,.9)!important}
-.sheet:not(.gl){background:#11261e!important;border-radius:16px!important}
-#mWs .sheet,.gl{background:#11261e!important;border:1px solid #1f3d31!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#mWs .sheet h2,.gl h2,.gl .gt{color:#eef3ef!important;text-shadow:none!important}.gl .gm{color:#9db3a8!important}.gl{color:#eef3ef!important}
-button{border-radius:16px}input,select,textarea{border-radius:16px!important}
-body{font-family:var(--font)!important}
-.card .sum{color:var(--accent)}
+<style id="dizain">/* Вариант кнопок: Плоский (без теней) */
+
+header button,.bar2 select,#q,#bAdd,#bArch{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important;box-shadow:none!important;border:0!important;border-radius:10px!important}
+header button,.bar2 select,#q{background:#2b2825!important;color:#f1ece5!important}
+#bAdd{background:#2fa85a!important;color:#fff!important}
+#bArch{background:#d42a2a!important;color:#fff!important}
+.card{background:#1f1d1b!important;border:0!important;border-radius:10px!important;box-shadow:none!important}
+.card .chip{border:0!important;border-radius:8px!important;background:#2b2825!important}
+.card .chip.on{background:#2fa85a!important;color:#fff!important}.card .chip.on em{color:#fff!important}
 </style>
 </head>
 <body>

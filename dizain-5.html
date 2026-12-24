@@ -25,7 +25,7 @@ try{(function(){var h=document.documentElement;function f(){var w=innerWidth,H=i
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Interstone">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#eee4d6">
+<meta name="theme-color" content="#141312">
 
 <style>
 :root{--logo-f:invert(1);--bg:#f4f1ec;--surface:#fff;--text:#1f1f1f;--muted:#6b6b6b;--line:#ddd6cc;--accent:#8a5a2b;--accent-t:#fff;--danger:#b3261e;--font:system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box}
@@ -258,22 +258,16 @@ html,body{transition:none}
 .lvrep>summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;padding:6px 0}.lvrep>summary::-webkit-details-marker{display:none}
 @media (max-width:699px){.lvst{text-align:left;max-width:none}.lvs small{font-size:9.5px}.lvs b{font-size:10.5px}}
 </style>
-<style id="dizain">
-/* Вариант дизайна Interstone: Песчаник */
-:root,:root:not([data-theme="light"]),:root[data-theme="light"]{--logo-f:invert(1)!important;--bg:#eee4d6!important;--surface:#fbf7f0!important;--text:#2b2118!important;--muted:#86755f!important;--line:#e0d3bf!important;--accent:#a0522d!important;--accent-t:#ffffff!important;--font:Optima,"Gill Sans","Segoe UI",sans-serif!important;--bgimg:none!important;--ov:0!important;--stripc:#eee4d6!important;color-scheme:light}
-html{background:#eee4d6!important}
-body::before{background:linear-gradient(180deg,#f6eee2 0%,#e9dcc8 100%)!important}
-body::after{opacity:0!important}
-header button,.bar2 select,#q{color:#2b2118!important;background:color-mix(in srgb,#fbf7f0 88%,#2b2118)!important;border:1px solid #e0d3bf!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 10px 26px -16px rgba(90,60,30,.45)!important;text-shadow:none!important;border-radius:20px!important}
-#bAdd{color:#ffffff!important;background:#a0522d!important;border:1px solid #a0522d!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 10px 26px -16px rgba(90,60,30,.45)!important;text-shadow:none!important;border-radius:20px!important}
-#bArch{border-radius:20px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.card,.stat,.ctile,.tabbtn,.tabs,.swc{background:#fbf7f0!important;border-color:#e0d3bf!important;border-radius:20px!important;box-shadow:0 10px 26px -16px rgba(90,60,30,.45)!important}
-.sheet:not(.gl){background:#fbf7f0!important;border-radius:20px!important}
-#mWs .sheet,.gl{background:#fbf7f0!important;border:1px solid #e0d3bf!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#mWs .sheet h2,.gl h2,.gl .gt{color:#2b2118!important;text-shadow:none!important}.gl .gm{color:#86755f!important}.gl{color:#2b2118!important}
-button{border-radius:20px}input,select,textarea{border-radius:20px!important}
-body{font-family:var(--font)!important}
+<style id="dizain">/* Вариант кнопок: Объёмные клавиши (3D) */
 
+header button,.bar2 select,#q,#bAdd,#bArch{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important;border:0!important;border-radius:14px!important}
+header button,.bar2 select,#q{background:linear-gradient(180deg,#3a3632,#2c2926)!important;color:#fff!important;box-shadow:0 5px 0 #141210,0 10px 16px -6px rgba(0,0,0,.6)!important;transform:translateY(-3px)}
+#bAdd{background:linear-gradient(180deg,#46c873,#2fa85a)!important;color:#fff!important;box-shadow:0 5px 0 #1d6b39,0 10px 16px -6px rgba(0,0,0,.6)!important;transform:translateY(-3px)}
+#bArch{background:linear-gradient(180deg,#ec4b4b,#c62828)!important;color:#fff!important;box-shadow:0 5px 0 #7d1515,0 10px 16px -6px rgba(0,0,0,.6)!important;transform:translateY(-3px)}
+header button:active,.bar2 select:active,#q:active,#bAdd:active,#bArch:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #000!important}
+.card{background:linear-gradient(180deg,#2a2724,#22201d)!important;border:0!important;border-radius:18px!important;box-shadow:0 6px 0 #121110,0 14px 24px -10px rgba(0,0,0,.7)!important}
+.card .chip{border:0!important;border-radius:10px!important;background:linear-gradient(180deg,#3a3632,#2e2b28)!important;box-shadow:0 3px 0 #151311!important}
+.card .chip.on{background:linear-gradient(180deg,#46c873,#2fa85a)!important;color:#fff!important;box-shadow:0 3px 0 #1d6b39!important}.card .chip.on em{color:#fff!important}
 </style>
 </head>
 <body>

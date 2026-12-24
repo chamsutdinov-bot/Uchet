@@ -25,7 +25,7 @@ try{(function(){var h=document.documentElement;function f(){var w=innerWidth,H=i
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Interstone">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#141312">
 
 <style>
 :root{--logo-f:invert(1);--bg:#f4f1ec;--surface:#fff;--text:#1f1f1f;--muted:#6b6b6b;--line:#ddd6cc;--accent:#8a5a2b;--accent-t:#fff;--danger:#b3261e;--font:system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box}
@@ -258,22 +258,15 @@ html,body{transition:none}
 .lvrep>summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;padding:6px 0}.lvrep>summary::-webkit-details-marker{display:none}
 @media (max-width:699px){.lvst{text-align:left;max-width:none}.lvs small{font-size:9.5px}.lvs b{font-size:10.5px}}
 </style>
-<style id="dizain">
-/* Вариант дизайна Interstone: Скандинавский */
-:root,:root:not([data-theme="light"]),:root[data-theme="light"]{--logo-f:invert(1)!important;--bg:#f6f7f9!important;--surface:#ffffff!important;--text:#1d2430!important;--muted:#7b8494!important;--line:#e6e9ef!important;--accent:#2f7d6b!important;--accent-t:#ffffff!important;--font:"Avenir Next","Segoe UI",system-ui,sans-serif!important;--bgimg:none!important;--ov:0!important;--stripc:#f6f7f9!important;color-scheme:light}
-html{background:#f6f7f9!important}
-body::before{background:linear-gradient(180deg,#ffffff 0%,#eef1f5 100%)!important}
-body::after{opacity:0!important}
-header button,.bar2 select,#q{color:#1d2430!important;background:color-mix(in srgb,#ffffff 88%,#1d2430)!important;border:1px solid #e6e9ef!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 8px 24px -14px rgba(30,40,60,.25)!important;text-shadow:none!important;border-radius:22px!important}
-#bAdd{color:#ffffff!important;background:#2f7d6b!important;border:1px solid #2f7d6b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 8px 24px -14px rgba(30,40,60,.25)!important;text-shadow:none!important;border-radius:22px!important}
-#bArch{border-radius:22px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.card,.stat,.ctile,.tabbtn,.tabs,.swc{background:#ffffff!important;border-color:#e6e9ef!important;border-radius:22px!important;box-shadow:0 8px 24px -14px rgba(30,40,60,.25)!important}
-.sheet:not(.gl){background:#ffffff!important;border-radius:22px!important}
-#mWs .sheet,.gl{background:#ffffff!important;border:1px solid #e6e9ef!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#mWs .sheet h2,.gl h2,.gl .gt{color:#1d2430!important;text-shadow:none!important}.gl .gm{color:#7b8494!important}.gl{color:#1d2430!important}
-button{border-radius:22px}input,select,textarea{border-radius:22px!important}
-body{font-family:var(--font)!important}
-.card{border:0!important}
+<style id="dizain">/* Вариант кнопок: Градиент со свечением */
+
+header button,.bar2 select,#q,#bAdd,#bArch{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important;border:0!important;border-radius:14px!important;color:#fff!important}
+header button,.bar2 select,#q{background:linear-gradient(135deg,rgba(120,90,255,.55),rgba(255,120,60,.45))!important;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 8px 20px -8px rgba(160,100,255,.7)!important}
+#bAdd{background:linear-gradient(135deg,#22d37a,#0fa3b1)!important;box-shadow:0 8px 22px -6px rgba(34,211,122,.8)!important}
+#bArch{background:linear-gradient(135deg,#ff4d6d,#ff8a3d)!important;box-shadow:0 8px 22px -6px rgba(255,77,109,.8)!important}
+.card{background:linear-gradient(160deg,rgba(40,30,60,.92),rgba(30,24,22,.92))!important;border:1px solid rgba(170,130,255,.28)!important;border-radius:20px!important;box-shadow:0 0 30px -12px rgba(160,100,255,.55)!important}
+.card .chip{border:0!important;border-radius:12px!important;background:rgba(255,255,255,.07)!important}
+.card .chip.on{background:linear-gradient(135deg,#22d37a,#0fa3b1)!important;color:#fff!important}.card .chip.on em{color:#fff!important}
 </style>
 </head>
 <body>
