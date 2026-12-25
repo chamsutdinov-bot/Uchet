@@ -9,7 +9,7 @@ header button,#bAdd,.bar2 select,#bArch{color:#fff!important;border:1px solid rg
 #bArch.on{color:#ffb3b3!important;background:linear-gradient(180deg,rgba(255,120,120,.30),rgba(205,25,35,.16))!important}
 .bar2 select option{color:#000}
 </style>
-<script>var BUILD="20261225180000";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
+<script>var BUILD="20261225181000";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,7 +26,7 @@ try{(function(){var h=document.documentElement;function f(){var w=innerWidth,H=i
 <meta name="apple-mobile-web-app-title" content="Interstone">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#151719">
-<script>try{if(localStorage.getItem("ug_tema")==="light"){document.documentElement.classList.add("lt");document.querySelector("meta[name=theme-color]").content="#f2f2f5"}}catch(e){}</script>
+<script>try{if(localStorage.getItem("ug_tema")==="light"){document.documentElement.classList.add("lt");document.querySelector("meta[name=theme-color]").content="#eceeef"}}catch(e){}</script>
 
 <style>
 :root{--logo-f:invert(1);--bg:#f4f1ec;--surface:#fff;--text:#1f1f1f;--muted:#6b6b6b;--line:#ddd6cc;--accent:#8a5a2b;--accent-t:#fff;--danger:#b3261e;--font:system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box}
@@ -308,7 +308,7 @@ html.lt .knsug button b,html.lt .ctile small i{color:#96590f}html.lt .archh{colo
 /* часы и батарея на iPhone всегда белые — под ними тёмная полоса */
 html.lt.sa::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#0a0a0c;z-index:99999;pointer-events:none}
 </style>
-<style id="style08">/* Тёмная тема = INTERSTONE 08 «Срезанные углы» (25.12.2026); светлая html.lt не затронута. Убрать блок — вернётся тёмная UG */
+<style id="style08">/* INTERSTONE 08 «Срезанные углы» (25.12.2026): тёмная и светлая (html.lt). Убрать блок — вернутся темы UG */
 html:root:not(.lt) {
   --u-bg:#191b1d;
   --u-card:#25282a;
@@ -325,13 +325,19 @@ html:root:not(.lt) {
   --i:#ffffff;
   --x:#191919;
   --m:#d1d3d5;
+  --s8-st:#ffffff07;--s8-bg:#151719;--s8-h1:#ffcf3328;--s8-h2:#ffcf3305;--s8-del:#ff9b94;
+}
+html:root.lt {
+  --u-bg:#eceeef;--u-card:#ffffff;--u-blk:#e2e5e7;--u-acc:#7a5900;--u-text:#191b1d;--u-mut:#565b60;--u-ph:#565b60;--u-lt:#191b1d;--u-line:#cdd1d4;
+  --a:#ffd440;--p:#ffffff;--k:#e2e5e7;--i:#191b1d;--x:#191919;--m:#565b60;
+  --s8-st:#0000000a;--s8-bg:#eceeef;--s8-h1:#ffcf3366;--s8-h2:#ffcf3322;--s8-del:#b3261e;
 }
 
-html:root:not(.lt) body::before {
-  background:repeating-linear-gradient(130deg,#ffffff07 0 2px,transparent 2px 9px),#151719!important;
+html:root:root body::before {
+  background:repeating-linear-gradient(130deg,var(--s8-st) 0 2px,transparent 2px 9px),var(--s8-bg)!important;
 }
 
-html:root:not(.lt) body header button,html:root:not(.lt) body .bar2 select,html:root:not(.lt) body #bArch,html:root:not(.lt) body #bAdd,html:root:not(.lt) body #q,html:root:not(.lt) body .card .chip,html:root:not(.lt) body .card {
+html:root:root body header button,html:root:root body .bar2 select,html:root:root body #bArch,html:root:root body #bAdd,html:root:root body #q,html:root:root body .card .chip,html:root:root body .card {
   background:var(--k)!important;
   border-color:transparent!important;
   box-shadow:none!important;
@@ -339,82 +345,83 @@ html:root:not(.lt) body header button,html:root:not(.lt) body .bar2 select,html:
   border-radius:0px!important;
 }
 
-html:root:not(.lt) body header button {
+html:root:root body header button {
   border-radius:0px!important;
 }
 
-html:root:not(.lt) body #q {
+html:root:root body #q {
   background:var(--p)!important;
   box-shadow:inset 0 0 0 1px var(--u-line)!important;
 }
 
-html:root:not(.lt) body .card {
+html:root:root body .card {
   background:var(--p)!important;
   border-radius:0px!important;
   box-shadow:0 4px 12px #0001!important;
 }
 
-html:root:not(.lt) body .card .chip {
+html:root:root body .card .chip {
   border-radius:0px!important;
   color:var(--m)!important;
 }
 
-html:root:not(.lt) body #bAdd,html:root:not(.lt) body .card .chip.on {
+html:root:root body #bAdd,html:root:root body .card .chip.on {
   background:var(--a)!important;
   color:var(--x)!important;
 }
 
-html:root:not(.lt) body .card .chip.on em {
+html:root:root body .card .chip.on em {
   color:var(--x)!important;
 }
 
-html:root:not(.lt) body #bArch {
-  color:var(--a)!important;
+html:root:root body #bArch {
+  color:var(--u-acc)!important;
   border-color:var(--a)!important;
 }
 
-html:root:not(.lt) body .card .acts button[data-e] {
-  color:var(--a)!important;
+html:root:root body .card .acts button[data-e] {
+  color:var(--u-acc)!important;
 }
 
-html:root:not(.lt) body .card .acts button.d {
-  color:#ff9b94!important;
+html:root:root body .card .acts button.d {
+  color:var(--s8-del)!important;
 }
 
-html:root:not(.lt) body .card .knl,html:root:not(.lt) body .card .ph a {
+html:root:root body .card .knl,html:root:root body .card .ph a {
   color:var(--i)!important;
 }
 
-html:root:not(.lt) body header button,html:root:not(.lt) body .bar2 select,html:root:not(.lt) body #bArch,html:root:not(.lt) body #bAdd,html:root:not(.lt) body .card .chip,html:root:not(.lt) body .card {
+html:root:root body header button,html:root:root body .bar2 select,html:root:root body #bArch,html:root:root body #bAdd,html:root:root body .card .chip,html:root:root body .card {
   clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)!important;
 }
 
-html:root:not(.lt) body #bArch:not(.on) {
-  background:repeating-linear-gradient(130deg,#ffcf3328 0 6px,#ffcf3305 6px 12px)!important;
+html:root:root body #bArch:not(.on) {
+  background:repeating-linear-gradient(130deg,var(--s8-h1) 0 6px,var(--s8-h2) 6px 12px)!important;
 }
 
-html:root:not(.lt) body .card {
+html:root:root body .card {
   box-shadow:inset 4px 0 #ffd440!important;
 }
 
-html:root:not(.lt) body .card .chip.on {
+html:root:root body .card .chip.on {
   background:linear-gradient(100deg,#ffe579,#ffca14)!important;
 }
 
-html:root:not(.lt) body .card .sum {
-  color:var(--a)!important;
+html:root:root body .card .sum {
+  color:var(--u-acc)!important;
 }
 /* остальные экраны в том же стиле */
-html:root:not(.lt){--accent-t:#191919!important}
-html:root:not(.lt) body #bArch.on,html:root:not(.lt) body button.p,html:root:not(.lt) body .seg button.on,html:root:not(.lt) body .tabs button.on,html:root:not(.lt) body .upl{background:linear-gradient(100deg,#ffe579,#ffca14)!important;color:#191919!important;border-color:transparent!important}
-html:root:not(.lt) body .sheet button:not(.fsd):not(.swd):not(.swc):not(.fpill):not([data-fa=tab]):not(#fL):not(#fR),html:root:not(.lt) body .upl,html:root:not(.lt) body .tabbtn,html:root:not(.lt) body .ctile,html:root:not(.lt) body .addcl,html:root:not(.lt) body .chk label,html:root:not(.lt) body .kres,html:root:not(.lt) body .lvm,html:root:not(.lt) body .lvc{border-radius:0!important;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)!important}
-html:root:not(.lt) body .modal:not(#mFin):not(#mMs) .sheet{border-radius:0!important;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)!important}
-html:root:not(.lt) body #mMs .sheet,html:root:not(.lt) body input:not([type=checkbox]),html:root:not(.lt) body select,html:root:not(.lt) body textarea,html:root:not(.lt) body .stat,html:root:not(.lt) body .tabs,html:root:not(.lt) body .swr,html:root:not(.lt) body .swc,html:root:not(.lt) body .fg,html:root:not(.lt) body .knsug,html:root:not(.lt) body .fchip,html:root:not(.lt) body .fpill,html:root:not(.lt) body .tag,html:root:not(.lt) body .av{border-radius:0!important}
-html:root:not(.lt) body .sheet button:not(.p):not(.g):not(.on):not(.gb):not(.fsd):not(.swd):not(.swc):not(.fpill):not([data-w]):not([data-fa]):not(#msClose):not(#fL):not(#fR),html:root:not(.lt) body .tabbtn,html:root:not(.lt) body .chk label{background:#373a3d!important;border-color:transparent!important}
-html:root:not(.lt) body .ctile,html:root:not(.lt) body .tabbtn{box-shadow:inset 4px 0 #ffd440!important}
-html:root:not(.lt) body .chips b.cur,html:root:not(.lt) body .mst i.cur,html:root:not(.lt) body .lvs.cur i{background:#ffd440!important;color:#191919!important;border-color:#ffe579}
-html:root:not(.lt) body .lvs.cur i{box-shadow:0 0 0 5px rgba(255,212,64,.2)}
-html:root:not(.lt) body .sheet button.d{color:#ff9b94!important}
+html:root:root{--accent-t:#191919!important}
+html:root:root body #bArch.on,html:root:root body button.p,html:root:root body .seg button.on,html:root:root body .tabs button.on,html:root:root body .upl{background:linear-gradient(100deg,#ffe579,#ffca14)!important;color:#191919!important;border-color:transparent!important}
+html:root:root body .sheet button:not(.fsd):not(.swd):not(.swc):not(.fpill):not([data-fa=tab]):not(#fL):not(#fR),html:root:root body .upl,html:root:root body .tabbtn,html:root:root body .ctile,html:root:root body .addcl,html:root:root body .chk label,html:root:root body .kres,html:root:root body .lvm,html:root:root body .lvc{border-radius:0!important;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)!important}
+html:root:root body .modal:not(#mFin):not(#mMs) .sheet{border-radius:0!important;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)!important}
+html:root:root body #mMs .sheet,html:root:root body input:not([type=checkbox]),html:root:root body select,html:root:root body textarea,html:root:root body .stat,html:root:root body .tabs,html:root:root body .swr,html:root:root body .swc,html:root:root body .fg,html:root:root body .knsug,html:root:root body .fchip,html:root:root body .fpill,html:root:root body .tag,html:root:root body .av{border-radius:0!important}
+html:root:root body .sheet button:not(.p):not(.g):not(.on):not(.gb):not(.fsd):not(.swd):not(.swc):not(.fpill):not([data-w]):not([data-fa]):not(#msClose):not(#fL):not(#fR),html:root:root body .tabbtn,html:root:root body .chk label{background:var(--k)!important;border-color:transparent!important}
+html:root:root body .ctile,html:root:root body .tabbtn{box-shadow:inset 4px 0 #ffd440!important}
+html:root:root body .chips b.cur,html:root:root body .mst i.cur,html:root:root body .lvs.cur i{background:#ffd440!important;color:#191919!important;border-color:#ffe579}
+html:root:root body .lvs.cur i{box-shadow:0 0 0 5px rgba(255,212,64,.2)}
+html:root:root body .sheet button.d{color:var(--s8-del)!important}
+html.lt .archh{color:#b3261e}html:root:root body .av,html:root:root body .tag{background:var(--a)!important;color:#191919!important}
 </style>
 </head>
 <body>
@@ -1060,7 +1067,7 @@ $("wipeGo").onclick=async()=>{
   g.disabled=false;g.textContent="Удалить все заказы навсегда";$("wipeBox").style.display="none";
 };
 $("bLogout").onclick=()=>{try{localStorage.removeItem(W.key)}catch(e){}location.reload()};
-$("bTema").onclick=()=>{const l=document.documentElement.classList.toggle("lt");document.querySelector("meta[name=theme-color]").content=l?"#f2f2f5":"#151719";try{localStorage.setItem("ug_tema",l?"light":"dark")}catch(x){}};
+$("bTema").onclick=()=>{const l=document.documentElement.classList.toggle("lt");document.querySelector("meta[name=theme-color]").content=l?"#eceeef":"#151719";try{localStorage.setItem("ug_tema",l?"light":"dark")}catch(x){}};
 $("bFiles").onclick=()=>$("mF").classList.add("on");
 function applyRole(){isAdmin=canAdmin&&mode!=="manager";$("bDedupe").style.display=isAdmin?"":"none";$("bLogout").style.display=(typeof GH_REPO!=="undefined"&&GH_REPO&&SRV)?"":"none";$("bWipe").style.display=isAdmin?"":"none";$("bKalc").style.display="none";$("bFin").style.display=(W.fin&&OWNER)?"flex":"none";/* Финансы — только с паролем владельца (27.11.2026) */$("bMst").style.display=(W.fin||W.mst)?"flex":"none";newFeat();$("kGear").style.display=(isAdmin||LOCAL)?"flex":"none";render()}
 [$("mF")].forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove("on")});
