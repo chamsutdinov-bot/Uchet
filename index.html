@@ -1527,6 +1527,40 @@ addEventListener("popstate",()=>{
   /* 27.11.2026: фирмы разделены — Interstone больше не видит заказы и оптовиков Liderstone (общий только цех) */if(W.fin&&OWNER)(async()=>{const cand=[];/* только в режиме владельца */try{const a=localStorage.getItem("uchet_gh_l");if(a)cand.push(a)}catch(e){}const k=ghKey();if(k&&!cand.includes(k))cand.push(k);for(const t of cand){try{const r=await fetch("https://api.github.com/repos/chamsutdinov-bot/liderstone-data",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)continue;ldb=ghDb("chamsutdinov-bot/liderstone-data",()=>t);ldb.collection("orders").onSnapshot(s=>{lOrd=s.docs.map(d=>({id:d.id,...d.data(),_l:1}));mergeO();render()});ldb.collection("clients").onSnapshot(s=>{lCl=s.docs.map(d=>({id:d.id,...d.data(),_l:1}));mergeC();render()});return}catch(e){}}})();
   db.collection("orders").onSnapshot(s=>{iOrd=s.docs.map(d=>({id:d.id,...d.data()}));mergeO();render()},e=>{$("list").innerHTML='<div class="empty">Нет доступа к данным</div>'});
 })();
+// Интерстoун: отдельные карты раскроя, без изменений этапов и заказов.
+(()=>{
+ const studio='https://interstone-cut-dj26.primflora256.chatgpt.site', pending=new Map();
+ function find(no){let a=orders.filter(o=>String(o.no)===String(no)&&!o._l);return W.fin&&a.length===1?a[0]:null}
+ function openCut(){
+  let o=orders.find(o=>o.id===editId);
+  if(!o||o._l||!W.fin||!o.no)return alert('Откройте сохранённый заказ Interstone с номером');
+  const w=window.open(studio+'/#order='+encodeURIComponent(o.no),'_blank');
+  if(w)pending.set(w,o.id)
+ }
+ const b=document.createElement('button');b.textContent='Раскрой';b.type='button';b.onclick=openCut;$('oCancel').before(b);
+ async function accept(p,id){
+  const o=find(p?.no)
+  if(!o||id&&id!==o.id||p.format!=='interstone/1'||!Array.isArray(p.out)||!p.out.length||JSON.stringify(p).length>120000||typeof p.sheet!=='string')throw Error('Проверьте номер заказа и файл раскроя')
+  if(!confirm('Сохранить карту для проверки в цехе вместо предыдущей?\nЗаказ № '+o.no+'\n'+p.sheet.slice(0,800)))return false
+  if(!await askPw()||find(p.no)?.id!==o.id)return false
+  await msDb().doc('cutplans/'+o.id).set({no:o.no,sheet:p.sheet,plan:p,ts:Date.now()})
+  alert('Карта сохранена. Этапы работ не изменены.');return true
+ }
+ window.addEventListener('message',async e=>{
+  if(e.origin!==studio||!pending.has(e.source)||e.data?.kind!=='cutplan')return
+  try{if(await accept(e.data.plan,pending.get(e.source)))e.source.postMessage({kind:'cut-saved',no:e.data.plan.no},studio)}catch(err){alert(err.message)}
+ })
+ const bar=document.createElement('div');bar.className='acts';bar.style.marginBottom='8px'
+ const up=document.createElement('button'),show=document.createElement('button');up.textContent='Загрузить раскрой';show.textContent='Карта раскроя';bar.append(up,show);$('msClose').parentNode.after(bar)
+ up.onclick=()=>{if(!W.fin)return alert('Загрузка из Interstone');let f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{if(!f.files[0]||f.files[0].size>200000)throw Error('Проверьте файл');await accept(JSON.parse(await f.files[0].text()))}catch(err){alert(err.message)}};f.click()}
+ show.onclick=async()=>{
+  let no=prompt('Номер заказа Interstone');if(!no)return
+  let o=find(no);if(!o)return alert('Откройте Interstone и проверьте номер заказа')
+  try{let d=(await msDb().doc('cutplans/'+o.id).get()).data();if(!d)return alert('Карта ещё не передана')
+  let el=document.createElement('dialog'),pre=document.createElement('pre'),x=document.createElement('button');el.style.cssText='max-width:92vw;background:#202321;color:white;border:1px solid #888;border-radius:16px';pre.style.whiteSpace='pre-wrap';pre.textContent='№ '+o.no+' · '+new Date(d.ts).toLocaleString()+'\n'+d.sheet;x.textContent='Закрыть';x.onclick=()=>el.close();el.onclose=()=>el.remove();el.append(x,pre);document.body.append(el);el.showModal()}catch(err){alert('Нет доступа к карте')}
+ }
+})();
+
 </script>
 
 </body>
