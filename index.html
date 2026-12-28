@@ -9,7 +9,7 @@ header button,#bAdd,.bar2 select,#bArch{color:#fff!important;border:1px solid rg
 #bArch.on{color:#ffb3b3!important;background:linear-gradient(180deg,rgba(255,120,120,.30),rgba(205,25,35,.16))!important}
 .bar2 select option{color:#000}
 </style>
-<script>var BUILD="20261228162500";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
+<script>var BUILD="20261228170500";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -322,6 +322,7 @@ html.lt.sa::before{content:"";position:fixed;top:0;left:0;right:0;height:env(saf
 @keyframes insPuff{0%{transform:scale(.33)}22%{transform:scale(.62,.56)}32%{transform:scale(.55,.58)}52%{transform:scale(.9,.82)}62%{transform:scale(.82,.86)}80%{transform:scale(1.12,1.1)}90%{transform:scale(.96,.98)}100%{transform:none}}
 @keyframes insJerk{0%,78%,100%{transform:none}80%{transform:rotate(-9deg) scale(1.05)}83%{transform:rotate(8deg) scale(1.05)}86%{transform:rotate(-7deg) scale(1.04)}89%{transform:rotate(6deg) scale(1.03)}92%{transform:rotate(-4deg)}95%{transform:rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){#bIns i,#bIns span,#bIns img{animation:none!important}}
+.outp{margin-top:8px;padding:9px 12px;border-radius:12px;background:var(--u-blk);border:1px solid var(--u-line);color:var(--u-lt);font-size:14px;font-weight:700}.outp.w{background:rgba(170,58,80,.16);border-color:rgba(224,90,117,.45);color:var(--u-acc)}#drN{display:none;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:8px 8px 8px 12px;border-radius:12px;background:rgba(170,58,80,.16);border:1px solid rgba(224,90,117,.45);color:var(--u-acc);font-weight:700}#drN.on{display:flex}
 .insr{border-top:1px solid var(--u-line);padding:12px 0;overflow-wrap:anywhere}.insr:first-child{border-top:0}.insr small{color:var(--muted);font-size:12px}.insr a{color:var(--accent);font-weight:700;display:inline-block;padding:4px 0}.insr p{margin:4px 0 0;white-space:pre-wrap}.insr.nw b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#28c76a;margin-right:7px}
 </style>
 </head>
@@ -357,6 +358,7 @@ html.lt.sa::before{content:"";position:fixed;top:0;left:0;right:0;height:env(saf
 
 <div class="modal" id="mO"><div class="sheet">
   <h2 id="mT">Новый заказ</h2>
+  <div id="drN"><span>Заказ не сохранён</span><button type="button" id="drX">Очистить</button></div>
   <div class="seg" id="tpSeg"><button type="button" data-tp="r" class="on">Розница</button><button type="button" data-tp="w">Опт</button></div>
   <div class="seg" id="mtSeg" style="margin-top:8px"><button type="button" data-mt="Акрил">Акрил</button><button type="button" data-mt="Кварц">Кварц</button></div><input type="hidden" id="fMt">
   <div style="margin:8px 0 10px"><label>Название камня</label><input id="fKn" placeholder="начните вводить — появятся подсказки" autocomplete="off"><div id="knSug" class="knsug"></div></div>
@@ -702,7 +704,7 @@ async function cuse(n){
 }
 const BGS=[["#ffffff","Белый",0],["#f4f1ec","Светлый",0],["#f3e6d0","Песочный",0],["#e6e6e6","Серый",0],["#e8eef4","Голубой",0],["#e9f0e6","Зеленый",0],["#f6e9ec","Розовый",0],["#eee9f6","Сиреневый",0],["#2a2d32","Графит",1],["#1c1a18","Темный",1],["#14213d","Темно-синий",1],["#14281f","Темно-зеленый",1],["#2b1418","Бордовый",1],["#000000","Черный",1]];
 const FONTS=[["system-ui,-apple-system,'Segoe UI',sans-serif","Обычный"],["Georgia,'Times New Roman',serif","С засечками"],["'Courier New',monospace","Моно"],["'Trebuchet MS',Verdana,sans-serif","Мягкий"]];
-let iOrd=[],lOrd=[],ldb=null;function mergeO(){orders=iOrd.concat(lOrd).sort((a,b)=>(b.ts||0)-(a.ts||0))}/* оптовики: у каждой фирмы свои; Interstone видит и оптовиков Liderstone (27.11.2026) */let iCl=[],lCl=[];function mergeC(){clients=iCl.concat(lCl)}const dbForC=c=>c&&c._l&&ldb?ldb:db;const dbFor=o=>o&&o._l&&ldb?ldb:db;/* заказы Liderstone в Interstone (24.11.2026) */
+let outL=[];let iOrd=[],lOrd=[],ldb=null;function mergeO(){orders=iOrd.concat(lOrd,outL.filter(x=>!x.sv&&!iOrd.some(o=>o.id===x.id)).map(x=>({...x.d,id:x.id,no:x.no||"",_p:x.f?2:1}))).sort((a,b)=>(b.ts||0)-(a.ts||0))}/* оптовики: у каждой фирмы свои; Interstone видит и оптовиков Liderstone (27.11.2026) */let iCl=[],lCl=[];function mergeC(){clients=iCl.concat(lCl)}const dbForC=c=>c&&c._l&&ldb?ldb:db;const dbFor=o=>o&&o._l&&ldb?ldb:db;/* заказы Liderstone в Interstone (24.11.2026) */
 let db=null,user=null,isAdmin=false,orders=[],editId=null,settings={},canAdmin=false,mode=null,clients=[],tab="all",curCl=null,editCl=null,fTp="r";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -760,12 +762,12 @@ document.addEventListener("focusin",ev=>{const t=ev.target;if(t&&t.tagName==="IN
 function cardHtml(o){
   const rest=(o.s&&o.avs)?Math.max(0,o.s-o.avs):0,val={av:o.avs?fmt(o.avs):"",os:(o.s&&o.avs)?fmt(rest):""};
   return `<div class="card"><div class="row"><b class="nm">${o._l?`<img class="lsm" src="${LOGO_L}" alt="Liderstone">`:""}${esc(o.fn)} ${esc(o.ln)}</b>${o.s?`<b class="sum">${fmt(o.s)}</b>`:""}</div>
-  <div class="m sub">№${esc(o.no)} · ${esc(o.date)}${o.mt?` · <small class="mtl">${esc(String(o.mt).toLowerCase())}</small>`:""}${o.kn?` · <span class="knl">${esc(o.kn)}</span>`:""}${o.tp==="w"&&!(tab==="w"&&curCl)?` · <span class="tag">Опт · ${esc(cn(o.cl))}</span>`:""}</div>
+  <div class="m sub">${o._p&&!o.no?"Номер присвоится сам":"№"+esc(o.no)} · ${esc(o.date)}${o.mt?` · <small class="mtl">${esc(String(o.mt).toLowerCase())}</small>`:""}${o.kn?` · <span class="knl">${esc(o.kn)}</span>`:""}${o.tp==="w"&&!(tab==="w"&&curCl)?` · <span class="tag">Опт · ${esc(cn(o.cl))}</span>`:""}</div>
   ${msLine(o)}
   <div class="ph">📞 ${o.ph?`<a href="tel:${esc(o.ph)}">${esc(o.ph)}</a>`:"—"} <span class="m">· 📍 ${esc(o.ad)||"—"}</span></div>
   ${o.nt?`<div class="m">${esc(o.nt)}</div>`:""}
-  <div class="chips">${STEPS.map(([k,n])=>`<button class="chip${o[k]?" on":""}" data-t="${o.id}" data-k="${k}"><span>${o[k]?"✓ ":""}${n}</span>${val[k]?`<em>${val[k]}</em>`:""}</button>`).join("")}</div>
-  <div class="acts"><button data-e="${o.id}">Изменить</button>${isAdmin?`<button class="d" data-d="${o.id}">Удалить</button>`:""}</div></div>`}
+  ${o._p?`<div class="outp${o._p===2?" w":""}">${o._p===2?"Не занесён. Появится интернет, занесётся сам":"Заношу…"}</div></div>`:`<div class="chips">${STEPS.map(([k,n])=>`<button class="chip${o[k]?" on":""}" data-t="${o.id}" data-k="${k}"><span>${o[k]?"✓ ":""}${n}</span>${val[k]?`<em>${val[k]}</em>`:""}</button>`).join("")}</div>
+  <div class="acts"><button data-e="${o.id}">Изменить</button>${isAdmin?`<button class="d" data-d="${o.id}">Удалить</button>`:""}</div></div>`}`}
 const cn=id=>{const c=clients.find(x=>x.id===id);return c?c.name:"—"};
 function renderClients(t){
   const W=orders.filter(o=>o.tp==="w");
@@ -819,6 +821,7 @@ function openForm(id){
   $("fNo").value=o.no||"";$("fDate").value=o.date||new Date().toISOString().slice(0,10);
   $("fFn").value=o.fn||"";$("fPh").value=o.ph||"";$("fAd").value=o.ad||"";
   setMt(o.mt||"");$("fKn").value=o.kn||"";$("fM").value=o.sl??"";$("fS").value=o.s??"";$("fAvS").value=o.avs??"";$("fNt").value=o.nt||"";$("cAv").checked=!!o.av;$("cZm").checked=!!o.zm;$("cUs").checked=!!o.us;$("cOs").checked=!!o.os;ostCalc();
+  $("drN").classList.remove("on");if(!id)drFill();
   $("mO").classList.add("on");
 }
 /* 06.12.2026: номер заказа присваивается автоматически — сквозной номер 100, 101, 102 … 999, дальше 1000, 1001 … (сначала трёхзначные, потом четырёхзначные).
@@ -833,6 +836,38 @@ async function nextNo(){
   for(let i=0;i<60;i++){const n=await c.incr(99);if(!used.has(String(n)))return String(n)}
   throw new Error("номер не найден");
 }
+/* ===== 28.12.2026: заказ не теряется =====
+   Черновик: новый заказ запоминается по мере ввода; закрыли без сохранения — в следующий раз всё на месте.
+   Отправка: после «Сохранить» и пароля заказ сразу лежит на телефоне (outL) и виден в списке, в базу уходит сам — сейчас или когда появится интернет. id постоянный, поэтому дважды не занесётся */
+const drK=()=>"uchet_dr:"+GH_REPO,outK=()=>"uchet_out:"+GH_REPO,DRF=["fDate","fFn","fPh","fAd","fM","fS","fAvS","fNt","fKn"],DRC=["cAv","cZm","cUs","cOs"];
+function drSave(){if(editId||!$("mO").classList.contains("on"))return;try{
+  if(!DRF.some(i=>i!=="fDate"&&$(i).value.trim())){localStorage.removeItem(drK());return}
+  const v={tp:fTp,cl:$("fCl").value,mt:$("fMt").value,f:{},c:{}};DRF.forEach(i=>v.f[i]=$(i).value);DRC.forEach(i=>v.c[i]=$(i).checked);localStorage.setItem(drK(),JSON.stringify(v))}catch(e){}}
+function drClear(){try{localStorage.removeItem(drK())}catch(e){}}
+function drFill(){let v=null;try{v=JSON.parse(localStorage.getItem(drK())||"null")}catch(e){}if(!v||!v.f)return;
+  setTp(v.tp||"r",v.cl||"");setMt(v.mt||"");DRF.forEach(i=>$(i).value=v.f[i]||"");DRC.forEach(i=>$(i).checked=!!(v.c||{})[i]);ostCalc();$("drN").classList.add("on")}
+["input","change","click"].forEach(n=>$("mO").addEventListener(n,()=>setTimeout(drSave,0)));
+$("drX").onclick=e=>{e.stopPropagation();drClear();openForm(null)};
+function outStore(){try{localStorage.setItem(outK(),JSON.stringify(outL));return true}catch(e){return false}}
+let outBusy=false;
+async function outOne(x){
+  const ref=db.doc("orders/"+x.id);
+  if(!x.sv){
+    if(!x.no){x.no=await nextNo();outStore()}
+    if(!(await ref.get()).exists)await ref.set({...x.d,no:x.no});
+    x.sv=1;outStore();mergeO();render();
+  }
+  if(W.fin||W.mst){const g=await ref.get();if(g.exists&&!(g.data()||{}).zs)await sendZm({...g.data(),id:x.id})} /* новый заказ — сразу конверт в «Цех» (24.11.2026) */
+  outL=outL.filter(y=>y!==x);outStore();
+}
+async function outRun(){
+  if(outBusy||!db||!outL.length)return;outBusy=true;
+  const go=async()=>{for(const x of outL.slice()){try{await outOne(x)}catch(e){if(!x.f){x.f=1;outStore()}break}}};
+  try{if(navigator.locks)await navigator.locks.request(outK(),{ifAvailable:true},l=>l?go():0);else await go()}catch(e){}
+  outBusy=false;mergeO();render();
+}
+function outStart(){try{outL=JSON.parse(localStorage.getItem(outK())||"[]")||[]}catch(e){outL=[]}if(!Array.isArray(outL))outL=[];if(outL.length){mergeO();render();outRun()}
+  addEventListener("online",outRun);document.addEventListener("visibilitychange",()=>{if(!document.hidden)outRun()});setInterval(outRun,15000)}
 /* защита от второго нажатия «Сохранить», пока идёт сохранение (27.11.2026) */let saving=false;
 async function save(){
   if(saving)return;saving=true;$("oSave").disabled=true;
@@ -842,13 +877,17 @@ async function save0(){
   if(!db)return;
   if(fTp==="w"&&!$("fCl").value){$("fCl").style.borderColor="var(--danger)";return}
   if(!editId&&!(await askPw()))return;
-  let no=$("fNo").value.trim();
-  if(!editId){try{no=await nextNo()}catch(e){alert("Не удалось получить номер заказа — проверьте интернет и нажмите «Сохранить» ещё раз");return}}
+  const no=$("fNo").value.trim();
   const d={no,date:$("fDate").value,fn:$("fFn").value.trim(),ph:$("fPh").value.trim(),ad:$("fAd").value.trim(),sl:+String($("fM").value).replace(",",".")||0,s:+$("fS").value||0,avs:+$("fAvS").value||0,nt:$("fNt").value.trim(),mt:$("fMt").value,kn:$("fKn").value.trim(),tp:fTp,cl:fTp==="w"?$("fCl").value:"",av:$("cAv").checked,zm:$("cZm").checked,us:$("cUs").checked,os:$("cOs").checked,ts:Date.now()};
+  if(!editId){
+    delete d.no;const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),d};outL.push(x);
+    if(!outStore()){try{await outOne(x)}catch(e){outL=outL.filter(y=>y!==x);alert("Заказ не занесён: нет связи, а память телефона заполнена. Не закрывайте окно и нажмите «Сохранить» ещё раз");return}}
+    drClear();$("mO").classList.remove("on");mergeO();render();outRun();return;
+  }
   try{
     const prev=editId&&orders.find(x=>x.id===editId);let nid=editId;
-    if(editId)await dbFor(prev).doc("orders/"+editId).update(d);else nid=(await db.collection("orders").add(d)).id;
-    if((!editId||d.zm)&&!(prev&&prev.zs)&&(W.fin||W.mst))await sendZm({...(prev||{}),...d,id:nid}); /* новый заказ — сразу конверт в «Цех» (24.11.2026) */
+    await dbFor(prev).doc("orders/"+editId).update(d);
+    if(d.zm&&!(prev&&prev.zs)&&(W.fin||W.mst))await sendZm({...(prev||{}),...d,id:nid});
     $("mO").classList.remove("on");
   }catch(e){alert("Не удалось сохранить: "+(e.message||e.code))}
 }
@@ -931,7 +970,7 @@ async function dedupe(){
   if(!db||!isAdmin){say("Убирать повторы может только учредитель");return}
   if(!(await askPw()))return;
   const seen=new Set(),del=[];
-  [...orders.filter(o=>!o._l)].sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(o=>{const k=keyOf(o);if(seen.has(k))del.push(o.id);else seen.add(k)});
+  [...orders.filter(o=>!o._l&&!o._p)].sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(o=>{const k=keyOf(o);if(seen.has(k))del.push(o.id);else seen.add(k)});
   if(!del.length){say("Повторов нет");return}
   say("Удаляю повторы: "+del.length+"…");
   let n=0;try{for(const id of del){await db.doc("orders/"+id).delete();fdDel(id);n++}}catch(e){}
@@ -1274,7 +1313,7 @@ $("bRef").onclick=()=>{if(!busy)refresh()};
 /* 28.12.2026: каждые 15 секунд проверяем и новую версию приложения. Ставим её сами, без пароля, только когда никто ничего не нажимает и не заполняет */
 let lastAct=Date.now();["touchstart","touchmove","mousedown","keydown","wheel"].forEach(n=>addEventListener(n,()=>{lastAct=Date.now()},{passive:true,capture:true}));
 async function autoVer(){
-  const idle=()=>!document.hidden&&!busy&&db&&Date.now()-lastAct>10000&&!document.querySelector(".modal.on,#nfCeh")&&!$("q").value&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"");
+  const idle=()=>!document.hidden&&!busy&&!outBusy&&db&&Date.now()-lastAct>10000&&!document.querySelector(".modal.on,#nfCeh")&&!$("q").value&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"");
   if(!idle())return;
   try{
     const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}),j=r.ok?await r.json():null;if(!j||!j.b||j.b===BUILD||!idle())return;
@@ -1570,7 +1609,7 @@ addEventListener("popstate",()=>{
   db.doc("settings/fin").onSnapshot(s=>{if(s.exists){fcfg=s.data();if($("mFin").classList.contains("on")&&fTab==="set")fRender()}});
   db.collection("stones").onSnapshot(s=>{stones=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name),"ru"));kFill()});
   db.doc("settings/calc").onSnapshot(s=>{if(s.exists){calcP={fig:0,cut:0,rad:0,joint:0,ledge:0,...s.data()};kPrFill();kCalcRun()}});
-  insStart();
+  outStart();insStart();
   if(W.fin){db.collection("mfeed").onSnapshot(s=>{mfeedD={};s.docs.forEach(d=>mfeedD[d.id]=d.data());if($("mMs").classList.contains("on"))msPaint()});db.collection("mstage").onSnapshot(s=>{mstg={};s.docs.forEach(d=>mstg[d.id]=d.data());render();if($("mMs").classList.contains("on"))msPaint()});db.collection("mstaff").onSnapshot(s=>{mstaffD={};s.docs.forEach(d=>mstaffD[d.id]=d.data());render()})}
   else if(W.mst){msKey().then(t=>{if(!t)return;mdb=ghDb("chamsutdinov-bot/uchet-data",()=>t);mdb.collection("mfeed").onSnapshot(s=>{mfeedD={};s.docs.forEach(d=>mfeedD[d.id]=d.data());if($("mMs").classList.contains("on"))msPaint()});mdb.collection("mstage").onSnapshot(s=>{mstg={};s.docs.forEach(d=>mstg[d.id]=d.data());render();if($("mMs").classList.contains("on"))msPaint()});mdb.collection("mstaff").onSnapshot(s=>{mstaffD={};s.docs.forEach(d=>mstaffD[d.id]=d.data());render();if($("mMs").classList.contains("on"))msPaint()});mdb.collection("orders").onSnapshot(s=>{mOrd=s.docs.map(d=>({id:d.id,...d.data()}))})})}
   /* 27.11.2026: фирмы разделены — Interstone больше не видит заказы и оптовиков Liderstone (общий только цех) */if(W.fin&&OWNER)(async()=>{const cand=[];/* только в режиме владельца */try{const a=localStorage.getItem("uchet_gh_l");if(a)cand.push(a)}catch(e){}const k=ghKey();if(k&&!cand.includes(k))cand.push(k);for(const t of cand){try{const r=await fetch("https://api.github.com/repos/chamsutdinov-bot/liderstone-data",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)continue;ldb=ghDb("chamsutdinov-bot/liderstone-data",()=>t);ldb.collection("orders").onSnapshot(s=>{lOrd=s.docs.map(d=>({id:d.id,...d.data(),_l:1}));mergeO();render()});ldb.collection("clients").onSnapshot(s=>{lCl=s.docs.map(d=>({id:d.id,...d.data(),_l:1}));mergeC();render()});return}catch(e){}}})();
