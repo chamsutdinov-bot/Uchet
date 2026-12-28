@@ -9,7 +9,7 @@ header button,#bAdd,.bar2 select,#bArch{color:#fff!important;border:1px solid rg
 #bArch.on{color:#ffb3b3!important;background:linear-gradient(180deg,rgba(255,120,120,.30),rgba(205,25,35,.16))!important}
 .bar2 select option{color:#000}
 </style>
-<script>var BUILD="20261228012500";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
+<script>var BUILD="20261228162500";(function(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.b&&j.b!=BUILD){var t=null;try{t=sessionStorage.getItem("uchet_try")}catch(e){}if(t!=j.b&&!document.querySelector("#mPw.on")){try{sessionStorage.setItem("uchet_try",j.b)}catch(e){}location.replace(location.pathname+"?v="+j.b)}}}).catch(function(){})}catch(e){}})();try{if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){};try{Object.keys(localStorage).filter(function(k){return k.indexOf("bio_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};try{var _t=JSON.parse(localStorage.getItem("uchet_theme")||"null")||{bg:"#1c1a18",dark:true},_r=document.documentElement,_d=!!_t.dark;if(_t.bg){_r.style.setProperty("--bg",_t.bg);_r.style.backgroundColor=_t.bg;_r.dataset.theme=_d?"dark":"light";if(_d){var _v={"--surface":"#25221f","--text":"#f1ece5","--muted":"#a69f95","--line":"#3d3833","--accent":"#d6a36a","--accent-t":"#1b1713","--danger":"#f2a39e"};for(var _k in _v)_r.style.setProperty(_k,_v[_k]);_r.style.setProperty("--logo-f","none")}}if(_t.photo==="none"&&!_t.pn)delete _t.photo;if(_t.photo==="none")_r.style.setProperty("--bgimg","none");else if(_t.photo)_r.style.setProperty("--bgimg","url(\""+_t.photo+"\")");if(_t.font)_r.style.setProperty("--font",_t.font)}catch(e){}</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -593,24 +593,29 @@ function ghDb(R,KF){
   const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
   const H=(extra)=>({Authorization:"Bearer "+(KF||ghKey)(),Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(extra||{})});
   const cache={},subs={},timers={},queue={};
+  /* 28.12.2026: только что сохранённая запись не пропадает с экрана. wr — когда и что записали с этого устройства, old — прежние версии файла: запоздавший ответ со старой версией не показываем */
+  const wr={},old={};
+  const late=(c,w0,sha,raw)=>{const w=wr[c];if(raw||!w||!cache[c])return false;return w.n!==w0||(Date.now()-w.t<60000&&sha!==cache[c].sha&&!!old[c]&&old[c].has(sha))};
   /* 27.11.2026: без интернета — показываем последнюю сохранённую на телефоне копию, с интернетом — обновляем */
   const PK=c=>"ghc:"+(R||GH_REPO)+":"+c;
   const persist=(c,e)=>{try{localStorage.setItem(PK(c),JSON.stringify({obj:e.obj,sha:e.sha,etag:e.etag}))}catch(x){}};
   const restore=c=>{try{const v=JSON.parse(localStorage.getItem(PK(c))||"null");return v&&v.obj?v:null}catch(x){return null}};
   // загрузка коллекции: {obj, sha, etag}; changed=false если не изменилась (304)
-  async function load(c,force){
+  async function load(c,force,raw){
     if(!KF)await needKey();
-    const cur=cache[c];
+    const cur=cache[c],w0=(wr[c]||{}).n;
     const h=H();if(cur&&cur.etag&&!force)h["If-None-Match"]=cur.etag;
     const r=await fetch(API+encodeURIComponent(c)+".json",{headers:h,cache:"no-store"});
-    if(r.status===304)return{...cur,changed:false};
+    if(r.status===304)return{...(cache[c]||cur),changed:false};
     if(r.status===404){const e={obj:{},sha:null,etag:null};const ch=!cur||Object.keys(cur.obj).length>0;cache[c]=e;persist(c,e);return{...e,changed:ch}}
     if(r.status===401){if(KF)throw new Error("HTTP 401");try{localStorage.removeItem(W.key)}catch(e){}await needKey("Войдите снова");return load(c,true)}
     if(!r.ok)throw new Error("HTTP "+r.status);
     const j=await r.json();let txt;
+    if(late(c,w0,j.sha,raw))return{...cache[c],changed:false};
     if(j.content&&j.encoding==="base64")txt=b64d(j.content);
     else{const rr=await fetch(API+encodeURIComponent(c)+".json",{headers:H({Accept:"application/vnd.github.raw+json"}),cache:"no-store"});if(!rr.ok)throw new Error("HTTP "+rr.status);txt=await rr.text()}
     let obj={};try{obj=JSON.parse(txt)||{}}catch(e){}
+    if(late(c,w0,j.sha,raw))return{...cache[c],changed:false};
     const e={obj,sha:j.sha,etag:r.headers.get("ETag")};cache[c]=e;persist(c,e);return{...e,changed:true};
   }
   const rowsOf=o=>Object.keys(o).map(id=>({id,data:o[id]}));
@@ -621,11 +626,11 @@ function ghDb(R,KF){
     const run=async()=>{
       let lastErr;
       for(let i=0;i<6;i++){
-        const cur=await load(c,true);
+        const cur=await load(c,true,i>0);
         const obj=JSON.parse(JSON.stringify(cur.obj));fn(obj);
         const body={message:"uchet: "+c,content:b64e(JSON.stringify(obj))};if(cur.sha)body.sha=cur.sha;
         const r=await fetch(API+encodeURIComponent(c)+".json",{method:"PUT",headers:H({"Content-Type":"application/json"}),body:JSON.stringify(body),cache:"no-store"});
-        if(r.ok){const j=await r.json();cache[c]={obj,sha:j.content.sha,etag:null};persist(c,cache[c]);emit(c);if(c==="orders"&&/liderstone-data\//.test(API))lsPing();return}
+        if(r.ok){const j=await r.json();const O=old[c]=old[c]||new Set();if(cur.sha)O.add(cur.sha);O.delete(j.content.sha);wr[c]={n:((wr[c]||{}).n||0)+1,t:Date.now()};cache[c]={obj,sha:j.content.sha,etag:null};persist(c,cache[c]);emit(c);if(c==="orders"&&/liderstone-data\//.test(API))lsPing();return}
         lastErr=new Error("HTTP "+r.status);
         if(r.status===409||r.status===422){await new Promise(z=>setTimeout(z,300+Math.random()*500));continue}
         if(r.status===401){try{localStorage.removeItem(W.key)}catch(e){}await needKey("Войдите снова");continue}
@@ -637,7 +642,7 @@ function ghDb(R,KF){
   }
   function listen(c,f,err){
     f.err=err;(subs[c]=subs[c]||[]).push(f);
-    if(!timers[c])timers[c]=setInterval(()=>{if(!document.hidden)poll(c)},8000);
+    if(!timers[c])timers[c]=setInterval(()=>{if(!document.hidden)poll(c)},15000)/* 28.12.2026: обновление каждые 15 секунд */;
     if(!cache[c]){const p0=restore(c);if(p0)cache[c]=p0}if(cache[c])Promise.resolve().then(()=>emit(c));
     load(c).then(()=>emit(c)).catch(e=>{if(!cache[c]||!restore(c))err&&err(e)});
   }
@@ -1266,6 +1271,19 @@ addEventListener("touchmove",e=>{
 addEventListener("touchend",()=>{if(ty==null)return;const go=pull*.5>=48;ty=null;pull=0;if(go)refresh();else hidePtr()});
 addEventListener("touchcancel",()=>{ty=null;pull=0;hidePtr()});
 $("bRef").onclick=()=>{if(!busy)refresh()};
+/* 28.12.2026: каждые 15 секунд проверяем и новую версию приложения. Ставим её сами, без пароля, только когда никто ничего не нажимает и не заполняет */
+let lastAct=Date.now();["touchstart","touchmove","mousedown","keydown","wheel"].forEach(n=>addEventListener(n,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+async function autoVer(){
+  const idle=()=>!document.hidden&&!busy&&db&&Date.now()-lastAct>10000&&!document.querySelector(".modal.on,#nfCeh")&&!$("q").value&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"");
+  if(!idle())return;
+  try{
+    const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"}),j=r.ok?await r.json():null;if(!j||!j.b||j.b===BUILD||!idle())return;
+    const k=Object.keys(WS).find(x=>WS[x]===W),t=JSON.parse(sessionStorage.getItem("uchet_auto")||"null");if(!k||(t&&t.b===j.b&&Date.now()-t.t<180000))return;
+    sessionStorage.setItem("uchet_auto",JSON.stringify({b:j.b,t:Date.now()}));sessionStorage.setItem("uchet_try",j.b);sessionStorage.setItem("uchet_resume",JSON.stringify({w:k,pw:_entryPw}));
+    location.replace(location.pathname+"?v="+j.b);
+  }catch(e){}
+}
+setInterval(autoVer,15000);
 settings=loadTheme()||{bg:"#1c1a18",dark:true};applyTheme();
 render();
 (function(){const els=["mWs","mPw","mLogin"].map(id=>$(id)),h=document.documentElement;
